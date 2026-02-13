@@ -1,0 +1,35 @@
+# Model 2: Virtual Battery Sensor Dashboard
+# Dependencies
+
+# Web Framework
+streamlit>=1.29.0
+fastapi>=0.109.0
+uvicorn>=0.27.0
+pydantic>=2.5.0
+
+# Visualization
+plotly>=5.18.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Data Processing
+pandas>=2.1.0
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Machine Learning
+torch>=2.1.0
+scikit-learn>=1.3.0
+
+# Battery Simulation
+fastsim>=2.1.3
+pybamm>=23.9
+
+# Utilities
+requests>=2.31.0
+tqdm>=4.66.0
+python-multipart>=0.0.6
+
+# Optional (for enhanced features)
+shap>=0.44.0  # For feature importance
+joblib>=1.3.0  # For model serialization

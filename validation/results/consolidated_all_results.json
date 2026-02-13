@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "date": "2026-02-13",
+    "model": "BatteryRWKV (6-layer, 256-dim, 5.1M params)",
+    "project": "Model 2: Battery RWKV - Extreme Weather Range Anxiety",
+    "total_data_points": 805262,
+    "temperature_span": "-28 to +28 °C (56°C range)"
+  },
+  "route1_barcelona": {
+    "name": "Barcelona → Kirkenes (Europe)",
+    "distance_km": 3600,
+    "datapoints": 397300,
+    "temp_range": "22 to -25°C",
+    "data_type": "Clean EPA-aligned simulation",
+    "training": {
+      "epochs": 32,
+      "best_epoch": 32,
+      "training_time_min": 55,
+      "device": "NVIDIA RTX 4090",
+      "lr": "5e-4 → CosineAnnealingWarmRestarts",
+      "overall_r2_soc": 0.9973,
+      "r2_targets": {
+        "SOC": 0.9973,
+        "Temperature": 0.9995,
+        "SOH": 0.9880,
+        "Capacity": 0.9993,
+        "Voltage": 0.9990
+      }
+    },
+    "segments": [
+      {"id": 1, "name": "Barcelona → Lyon",    "temp": 21,  "scenario": "Mediterranean",     "r2_soc": 0.9991, "mae_soc": 0.439, "r2_cap": 0.9983},
+      {"id": 2, "name": "Lyon → Frankfurt",     "temp": 18,  "scenario": "Continental",       "r2_soc": 0.9997, "mae_soc": 0.288, "r2_cap": 0.9994},
+      {"id": 3, "name": "Frankfurt → Hamburg",  "temp": 12,  "scenario": "Marine West Coast", "r2_soc": 0.9995, "mae_soc": 0.285, "r2_cap": 0.9994},
+      {"id": 4, "name": "Hamburg → Copenhagen", "temp": 8,   "scenario": "Maritime",          "r2_soc": 0.9997, "mae_soc": 0.284, "r2_cap": 0.9996},
+      {"id": 5, "name": "Copenhagen → Oslo",    "temp": 0,   "scenario": "Subarctic",         "r2_soc": 0.9992, "mae_soc": 0.538, "r2_cap": 0.9997},
+      {"id": 6, "name": "Oslo → Kirkenes",      "temp": -15, "scenario": "Arctic",            "r2_soc": 0.9981, "mae_soc": 0.771, "r2_cap": 0.9981}
+    ],
+    "overall_r2_soc": 0.9992
+  },
+  "route2_miami": {
+    "name": "Miami → Winnipeg (N. America)",
+    "distance_km": 3600,
+    "datapoints": 407962,
+    "temp_range": "28 to -28°C",
+    "data_type": "Noisy EPA-aligned simulation (5 noise sources)",
+    "noise_sources": [
+      "diurnal_temp_±5°C",
+      "BMS_SOC_±0.5%",
+      "energy_±6%",
+      "voltage_±1.5V",
+      "cell_variation_±2.5%"
+    ],
+    "training": {
+      "epochs": 45,
+      "best_epoch": 45,
+      "training_time_min": 112,
+      "device": "NVIDIA RTX 4090",
+      "lr": "5e-4 → CosineAnnealingWarmRestarts",
+      "overall_r2_soc": 0.9981,
+      "r2_targets": {
+        "SOC": 0.9981,
+        "Temperature": 0.9998,
+        "SOH": 0.7770,
+        "Capacity": 0.9961,
+        "Voltage": 0.9891
+      }
+    },
+    "segments": [
+      {"id": 1, "name": "Miami → Atlanta",       "temp": 24,  "scenario": "Subtropical",     "r2_soc": 0.9980, "mae_soc": 0.826, "r2_cap": 0.9959},
+      {"id": 2, "name": "Atlanta → Nashville",    "temp": 17,  "scenario": "Appalachian",     "r2_soc": 0.9983, "mae_soc": 0.843, "r2_cap": 0.9967},
+      {"id": 3, "name": "Nashville → Chicago",    "temp": 9,   "scenario": "Great Plains",    "r2_soc": 0.9977, "mae_soc": 0.895, "r2_cap": 0.9941},
+      {"id": 4, "name": "Chicago → Minneapolis",  "temp": -2,  "scenario": "Midwest Winter",  "r2_soc": 0.9977, "mae_soc": 0.872, "r2_cap": 0.9947},
+      {"id": 5, "name": "Minneapolis → Fargo",    "temp": -13, "scenario": "Northern Plains",  "r2_soc": 0.9984, "mae_soc": 0.686, "r2_cap": 0.9942},
+      {"id": 6, "name": "Fargo → Winnipeg",       "temp": -23, "scenario": "Arctic Blast",    "r2_soc": 0.9986, "mae_soc": 0.665, "r2_cap": 0.9943}
+    ],
+    "overall_r2_soc": 0.9981
+  },
+  "cross_route_validation": {
+    "description": "Barcelona-trained model validated on Miami data (physics-based normalization)",
+    "train_route": "Barcelona → Kirkenes (clean)",
+    "test_route": "Miami → Winnipeg (noisy)",
+    "barcelona_r2_soc": 0.9979,
+    "miami_segments": [
+      {"id": 1, "name": "Miami → Atlanta",       "temp": 24,  "r2_soc": 0.9868, "mae_soc": 2.039},
+      {"id": 2, "name": "Atlanta → Nashville",    "temp": 17,  "r2_soc": 0.9872, "mae_soc": 2.250},
+      {"id": 3, "name": "Nashville → Chicago",    "temp": 9,   "r2_soc": 0.9869, "mae_soc": 2.117},
+      {"id": 4, "name": "Chicago → Minneapolis",  "temp": -2,  "r2_soc": 0.9841, "mae_soc": 2.263},
+      {"id": 5, "name": "Minneapolis → Fargo",    "temp": -13, "r2_soc": 0.9793, "mae_soc": 2.514},
+      {"id": 6, "name": "Fargo → Winnipeg",       "temp": -23, "r2_soc": 0.9790, "mae_soc": 2.784}
+    ],
+    "miami_overall_r2": 0.9839
+  },
+  "ablation_study": {
+    "date": "2026-02-13T04:05:34",
+    "device": "cuda (NVIDIA RTX 4090)",
+    "data": "Miami noisy route (407,962 pts)",
+    "max_epochs": 20,
+    "results": [
+      {"config": "Base (S16,H256,D0.1)", "seq": 16, "hidden": 256, "dropout": 0.1, "r2_soc": 0.9982, "r2_temp": 0.9995, "r2_cap": 0.9962, "r2_volt": 0.9931, "mae_soc": 0.718, "epoch": 8,  "n_params": 5134085, "train_time_min": 19.2},
+      {"config": "SEQ=8",                "seq": 8,  "hidden": 256, "dropout": 0.1, "r2_soc": 0.9977, "r2_temp": 0.9992, "r2_cap": 0.9956, "r2_volt": 0.9925, "mae_soc": 0.655, "epoch": 9,  "n_params": 5134085, "train_time_min": 9.1},
+      {"config": "SEQ=32",               "seq": 32, "hidden": 256, "dropout": 0.1, "r2_soc": 0.9983, "r2_temp": 0.9990, "r2_cap": 0.9966, "r2_volt": 0.9929, "mae_soc": 0.732, "epoch": 20, "n_params": 5134085, "train_time_min": 64.9},
+      {"config": "H=128 (small)",        "seq": 16, "hidden": 128, "dropout": 0.1, "r2_soc": 0.9990, "r2_temp": 0.9995, "r2_cap": 0.9962, "r2_volt": 0.9952, "mae_soc": 0.551, "epoch": 20, "n_params": 1289093, "train_time_min": 11.8},
+      {"config": "H=512 (large)",        "seq": 16, "hidden": 512, "dropout": 0.1, "r2_soc": 0.9989, "r2_temp": 0.9997, "r2_cap": 0.9967, "r2_volt": 0.9952, "mae_soc": 0.558, "epoch": 10, "n_params": 20491781, "train_time_min": 53.5},
+      {"config": "D=0.0 (no dropout)",   "seq": 16, "hidden": 256, "dropout": 0.0, "r2_soc": 0.9989, "r2_temp": 0.9998, "r2_cap": 0.9968, "r2_volt": 0.9913, "mae_soc": 0.551, "epoch": 10, "n_params": 5134085, "train_time_min": 21.0},
+      {"config": "D=0.2 (more dropout)", "seq": 16, "hidden": 256, "dropout": 0.2, "r2_soc": 0.9973, "r2_temp": 0.9983, "r2_cap": 0.9949, "r2_volt": 0.9910, "mae_soc": 0.851, "epoch": 7,  "n_params": 5134085, "train_time_min": 17.1}
+    ]
+  },
+  "model_checkpoints": {
+    "route1_barcelona": "training/checkpoints/best_battery_v5.pth",
+    "route2_miami": "training/checkpoints/best_battery_miami.pth",
+    "cross_route": "training/checkpoints/best_battery_cross_route.pth",
+    "reverse_cross_route": "training/checkpoints/best_battery_reverse_cross_route.pth"
+  },
+  "data_files": {
+    "route1_barcelona": "data/datasets/barcelona_arctic_EPA_aligned.json",
+    "route2_miami": "data/datasets/miami_winnipeg_EPA_aligned.json"
+  }
+}

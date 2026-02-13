@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "date": "2026-02-12T22:59:22.543781",
+    "normalization": "physics-based (fixed physical ranges)",
+    "train_route": "Barcelona\u2192Kirkenes (clean)",
+    "test_route": "Miami\u2192Winnipeg (noisy)"
+  },
+  "barcelona": {
+    "R2_SOC": 0.9978917837142944,
+    "R2_overall": 0.9968875646591187
+  },
+  "miami_segments": [
+    {
+      "id": 1,
+      "name": "Miami \u2192 Atlanta",
+      "temp_avg": 24.0,
+      "R2_SOC": 0.9868298172950745,
+      "MAE_SOC": 2.039311170578003,
+      "R2_Cap": 0.6386436820030212,
+      "n_samples": 2000
+    },
+    {
+      "id": 2,
+      "name": "Atlanta \u2192 Nashville",
+      "temp_avg": 17.0,
+      "R2_SOC": 0.9872176051139832,
+      "MAE_SOC": 2.250460624694824,
+      "R2_Cap": 0.6461760997772217,
+      "n_samples": 2000
+    },
+    {
+      "id": 3,
+      "name": "Nashville \u2192 Chicago",
+      "temp_avg": 9.0,
+      "R2_SOC": 0.9869373440742493,
+      "MAE_SOC": 2.117464542388916,
+      "R2_Cap": 0.299044668674469,
+      "n_samples": 2000
+    },
+    {
+      "id": 4,
+      "name": "Chicago \u2192 Minneapolis",
+      "temp_avg": -2.0,
+      "R2_SOC": 0.9840834140777588,
+      "MAE_SOC": 2.2626729011535645,
+      "R2_Cap": 0.34329134225845337,
+      "n_samples": 2000
+    },
+    {
+      "id": 5,
+      "name": "Minneapolis \u2192 Fargo",
+      "temp_avg": -13.0,
+      "R2_SOC": 0.9793226718902588,
+      "MAE_SOC": 2.5135011672973633,
+      "R2_Cap": 0.5073524713516235,
+      "n_samples": 2000
+    },
+    {
+      "id": 6,
+      "name": "Fargo \u2192 Winnipeg",
+      "temp_avg": -23.0,
+      "R2_SOC": 0.9790469408035278,
+      "MAE_SOC": 2.783745765686035,
+      "R2_Cap": 0.5911693572998047,
+      "n_samples": 2000
+    }
+  ],
+  "miami_overall": {
+    "R2_SOC_avg": 0.9839062988758087,
+    "MAE_SOC_avg": 2.327859361966451
+  }
+}

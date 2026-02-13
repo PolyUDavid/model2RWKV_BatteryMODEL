@@ -1,0 +1,75 @@
+{
+  "date": "2026-02-13T17:17:34.159743",
+  "experiment": "Reverse Cross-Route (Train Miami \u2192 Test Barcelona)",
+  "normalization": "physics-based (fixed ranges)",
+  "train_route": "Miami \u2192 Winnipeg (noisy)",
+  "test_route": "Barcelona \u2192 Kirkenes (clean)",
+  "train_epochs": 59,
+  "train_time_min": 132.5,
+  "overall_test_r2_soc": 0.9452186226844788,
+  "overall_test_mae_soc": 4.408098220825195,
+  "segment_avg_r2_soc": 0.9464411437511444,
+  "segment_avg_mae_soc": 4.377224524815877,
+  "segments": [
+    {
+      "id": 1,
+      "name": "Barcelona \u2192 Lyon",
+      "temp_avg": 21.0,
+      "scenario": "Mediterranean",
+      "r2_soc": 0.952762,
+      "mae_soc": 4.339,
+      "r2_temp": -5.481584,
+      "r2_cap": 0.340778
+    },
+    {
+      "id": 2,
+      "name": "Lyon \u2192 Frankfurt",
+      "temp_avg": 16.0,
+      "scenario": "Continental",
+      "r2_soc": 0.9444,
+      "mae_soc": 4.2257,
+      "r2_temp": -0.901763,
+      "r2_cap": -0.148601
+    },
+    {
+      "id": 3,
+      "name": "Frankfurt \u2192 Hamburg",
+      "temp_avg": 10.0,
+      "scenario": "Marine West Coast",
+      "r2_soc": 0.950031,
+      "mae_soc": 4.1745,
+      "r2_temp": -1.281222,
+      "r2_cap": -0.352516
+    },
+    {
+      "id": 4,
+      "name": "Hamburg \u2192 Copenhagen",
+      "temp_avg": 5.5,
+      "scenario": "Maritime",
+      "r2_soc": 0.957162,
+      "mae_soc": 4.2678,
+      "r2_temp": -0.620088,
+      "r2_cap": -0.350227
+    },
+    {
+      "id": 5,
+      "name": "Copenhagen \u2192 Oslo",
+      "temp_avg": -2.5,
+      "scenario": "Subarctic",
+      "r2_soc": 0.937872,
+      "mae_soc": 4.6173,
+      "r2_temp": 0.967107,
+      "r2_cap": -1.026886
+    },
+    {
+      "id": 6,
+      "name": "Oslo \u2192 Kirkenes",
+      "temp_avg": -15.0,
+      "scenario": "Arctic",
+      "r2_soc": 0.936419,
+      "mae_soc": 4.6391,
+      "r2_temp": 0.899877,
+      "r2_cap": -0.434755
+    }
+  ]
+}
